@@ -1,16 +1,10 @@
-﻿namespace QuanLyDiemSinhVien
+﻿#nullable disable
+namespace QuanLyDiemSinhVien
 {
     partial class frmMain
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,18 +16,56 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            lblTieuDe = new Label();
+            btnSinhVien = new Button();
+            btnThoat = new Button();
+            SuspendLayout();
+
+            // lblTieuDe
+            lblTieuDe.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            lblTieuDe.Location = new Point(40, 30);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(400, 50);
+            lblTieuDe.Text = "QUẢN LÝ ĐIỂM SINH VIÊN";
+            lblTieuDe.TextAlign = ContentAlignment.MiddleCenter;
+
+            // btnSinhVien
+            btnSinhVien.Location = new Point(120, 110);
+            btnSinhVien.Name = "btnSinhVien";
+            btnSinhVien.Size = new Size(240, 50);
+            btnSinhVien.Text = "Quản lý sinh viên";
+            btnSinhVien.UseVisualStyleBackColor = true;
+            btnSinhVien.Click += btnSinhVien_Click;
+
+            // btnThoat
+            btnThoat.Location = new Point(120, 180);
+            btnThoat.Name = "btnThoat";
+            btnThoat.Size = new Size(240, 50);
+            btnThoat.Text = "Thoát";
+            btnThoat.UseVisualStyleBackColor = true;
+            btnThoat.Click += btnThoat_Click;
+
+            // frmMain
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Text = "frmMain";
+            ClientSize = new Size(480, 270);
+            Controls.Add(lblTieuDe);
+            Controls.Add(btnSinhVien);
+            Controls.Add(btnThoat);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            Name = "frmMain";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Quản lý điểm sinh viên";
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Label lblTieuDe;
+        private Button btnSinhVien;
+        private Button btnThoat;
     }
 }

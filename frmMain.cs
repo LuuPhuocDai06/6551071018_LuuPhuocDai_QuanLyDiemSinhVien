@@ -1,3 +1,5 @@
+using QuanLyDiemSinhVien.Forms;
+
 namespace QuanLyDiemSinhVien
 {
     public partial class frmMain : Form
@@ -5,6 +7,17 @@ namespace QuanLyDiemSinhVien
         public frmMain()
         {
             InitializeComponent();
+        }
+
+        private void btnSinhVien_Click(object? sender, EventArgs e)
+        {
+            using var f = new frmSinhVien();
+            f.ShowDialog();
+        }
+
+        private void btnThoat_Click(object? sender, EventArgs e)
+        {
+            Close();
         }
     }
 }
