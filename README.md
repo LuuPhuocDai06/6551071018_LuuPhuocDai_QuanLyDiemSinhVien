@@ -1,6 +1,6 @@
 # Quản Lý Điểm Sinh Viên
 
-Ứng dụng desktop quản lý điểm sinh viên, xây dựng bằng **C# WinForms (.NET 8)** và **SQL Server**.
+Ứng dụng desktop quản lý điểm sinh viên, xây dựng bằng **C# WinForms (.NET 10)** và **SQL Server**.
 Bài thực hành môn Lập trình hướng đối tượng.
 
 ## Thông tin sinh viên
