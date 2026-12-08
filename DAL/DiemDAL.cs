@@ -4,13 +4,14 @@ namespace QuanLyDiemSinhVien.DAL
 {
     public class DiemDAL
     {
-        // Bảng điểm của 1 sinh viên, ghép với bảng MonHoc để lấy tên môn và số tín chỉ
+        // Bảng điểm của 1 sinh viên, ghép với bảng MonHoc để lấy tên môn, số tín chỉ và trọng số
         public List<DiemMonHoc> GetBangDiem(string maSV)
         {
             var list = new List<DiemMonHoc>();
             using var conn = DatabaseHelper.GetConnection();
             using var cmd = conn.CreateCommand();
-            cmd.CommandText = @"SELECT d.MaSV, d.MaMH, m.TenMH, m.SoTinChi, d.DiemQT, d.DiemThi
+            cmd.CommandText = @"SELECT d.MaSV, d.MaMH, m.TenMH, m.SoTinChi, m.TrongSoQT,
+                                       d.DiemQT, d.DiemThi
                                 FROM Diem d
                                 JOIN MonHoc m ON m.MaMH = d.MaMH
                                 WHERE d.MaSV = @ma
@@ -25,8 +26,9 @@ namespace QuanLyDiemSinhVien.DAL
                     MaMH = reader.GetString(1),
                     TenMH = reader.GetString(2),
                     SoTinChi = reader.GetInt32(3),
-                    DiemQT = reader.IsDBNull(4) ? 0 : reader.GetDouble(4),
-                    DiemThi = reader.IsDBNull(5) ? 0 : reader.GetDouble(5)
+                    TrongSoQT = reader.GetDouble(4),
+                    DiemQT = reader.IsDBNull(5) ? 0 : reader.GetDouble(5),
+                    DiemThi = reader.IsDBNull(6) ? 0 : reader.GetDouble(6)
                 });
             }
             return list;

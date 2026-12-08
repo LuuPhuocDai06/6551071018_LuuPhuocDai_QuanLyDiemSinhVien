@@ -54,7 +54,7 @@ namespace QuanLyDiemSinhVien.BLL
             }
         }
 
-        // Điểm trung bình có trọng số theo số tín chỉ, null nếu chưa có môn nào
+        // Điểm trung bình thang 10, trọng số theo số tín chỉ, null nếu chưa có môn nào
         public double? TinhDiemTrungBinh(List<DiemMonHoc> bangDiem)
         {
             int tongTinChi = bangDiem.Sum(d => d.SoTinChi);
@@ -64,10 +64,16 @@ namespace QuanLyDiemSinhVien.BLL
             return Math.Round(tong / tongTinChi, 2);
         }
 
-        // Dùng lại quy tắc xếp loại có sẵn trong lớp Diem
-        public static string XepLoaiTheoDiem(double diem)
+        // Điểm trung bình thang 4 (GPA), trọng số theo số tín chỉ
+        public double? TinhGPA(List<DiemMonHoc> bangDiem)
         {
-            return new Diem { DiemQT = diem, DiemThi = diem }.XepLoai;
+            int tongTinChi = bangDiem.Sum(d => d.SoTinChi);
+            if (tongTinChi == 0) return null;
+
+            double tong = bangDiem.Sum(d => d.DiemThang4 * d.SoTinChi);
+            return Math.Round(tong / tongTinChi, 2);
         }
+
+        public static string XepLoaiTheoDiem(double diem10) => QuyDoiDiem.XepLoai(diem10);
     }
 }

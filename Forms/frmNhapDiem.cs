@@ -48,10 +48,17 @@ namespace QuanLyDiemSinhVien.Forms
             dgvDiem.AutoGenerateColumns = false;
             dgvDiem.Columns.Add(TaoCot("MaMH", "Mã MH"));
             dgvDiem.Columns.Add(TaoCot("TenMH", "Tên môn học"));
-            dgvDiem.Columns.Add(TaoCot("SoTinChi", "Tín chỉ"));
-            dgvDiem.Columns.Add(TaoCot("DiemQT", "Điểm quá trình"));
+            dgvDiem.Columns.Add(TaoCot("SoTinChi", "TC"));
+
+            var cotTrongSo = TaoCot("TrongSoQT", "Trọng số QT");
+            cotTrongSo.DefaultCellStyle.Format = "P0";   // 0.3 hiển thị thành 30%
+            dgvDiem.Columns.Add(cotTrongSo);
+
+            dgvDiem.Columns.Add(TaoCot("DiemQT", "Điểm QT"));
             dgvDiem.Columns.Add(TaoCot("DiemThi", "Điểm thi"));
             dgvDiem.Columns.Add(TaoCot("DiemTongKet", "Tổng kết"));
+            dgvDiem.Columns.Add(TaoCot("DiemThang4", "Thang 4"));
+            dgvDiem.Columns.Add(TaoCot("DiemChu", "Điểm chữ"));
             dgvDiem.Columns.Add(TaoCot("XepLoai", "Xếp loại"));
         }
 
@@ -73,9 +80,10 @@ namespace QuanLyDiemSinhVien.Forms
             dgvDiem.DataSource = _bangDiem;
 
             double? tb = _diemBll.TinhDiemTrungBinh(_bangDiem);
-            lblTongKet.Text = tb == null
+            double? gpa = _diemBll.TinhGPA(_bangDiem);
+            lblTongKet.Text = (tb == null || gpa == null)
                 ? "Sinh viên này chưa có điểm."
-                : $"Điểm trung bình (theo tín chỉ): {tb.Value:0.00}   |   Xếp loại: {DiemBLL.XepLoaiTheoDiem(tb.Value)}";
+                : $"Điểm TB (thang 10): {tb.Value:0.00}   |   Thang 4: {gpa.Value:0.00}   |   Xếp loại: {DiemBLL.XepLoaiTheoDiem(tb.Value)}";
 
             HienDiemMonDangChon();
         }
@@ -87,6 +95,10 @@ namespace QuanLyDiemSinhVien.Forms
             var d = _bangDiem.FirstOrDefault(x => x.MaMH == maMH);
             nudDiemQT.Value = d == null ? 0 : (decimal)d.DiemQT;
             nudDiemThi.Value = d == null ? 0 : (decimal)d.DiemThi;
+
+            // Hiện trọng số của môn đang chọn ngay trên tiêu đề khung nhập
+            if (cboMonHoc.SelectedItem is MonHoc mon)
+                grpNhap.Text = $"Nhập điểm - trọng số: quá trình {mon.TrongSoQT:P0}, thi {1 - mon.TrongSoQT:P0}";
         }
 
         private void cboSinhVien_Format(object? sender, ListControlConvertEventArgs e)
