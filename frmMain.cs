@@ -15,6 +15,12 @@ namespace QuanLyDiemSinhVien
             f.ShowDialog();
         }
 
+        private void btnNhapDiem_Click(object? sender, EventArgs e)
+        {
+            using var f = new frmNhapDiem();
+            f.ShowDialog();
+        }
+
         private void btnThoat_Click(object? sender, EventArgs e)
         {
             Close();

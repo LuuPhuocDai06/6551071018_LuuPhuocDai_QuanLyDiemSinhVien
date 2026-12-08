@@ -20,6 +20,7 @@ namespace QuanLyDiemSinhVien
         {
             lblTieuDe = new Label();
             btnSinhVien = new Button();
+            btnNhapDiem = new Button();
             btnThoat = new Button();
             SuspendLayout();
 
@@ -39,8 +40,16 @@ namespace QuanLyDiemSinhVien
             btnSinhVien.UseVisualStyleBackColor = true;
             btnSinhVien.Click += btnSinhVien_Click;
 
+            // btnNhapDiem
+            btnNhapDiem.Location = new Point(120, 180);
+            btnNhapDiem.Name = "btnNhapDiem";
+            btnNhapDiem.Size = new Size(240, 50);
+            btnNhapDiem.Text = "Nhập điểm";
+            btnNhapDiem.UseVisualStyleBackColor = true;
+            btnNhapDiem.Click += btnNhapDiem_Click;
+
             // btnThoat
-            btnThoat.Location = new Point(120, 180);
+            btnThoat.Location = new Point(120, 250);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(240, 50);
             btnThoat.Text = "Thoát";
@@ -50,9 +59,10 @@ namespace QuanLyDiemSinhVien
             // frmMain
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(480, 270);
+            ClientSize = new Size(480, 330);
             Controls.Add(lblTieuDe);
             Controls.Add(btnSinhVien);
+            Controls.Add(btnNhapDiem);
             Controls.Add(btnThoat);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -66,6 +76,7 @@ namespace QuanLyDiemSinhVien
 
         private Label lblTieuDe;
         private Button btnSinhVien;
+        private Button btnNhapDiem;
         private Button btnThoat;
     }
 }
